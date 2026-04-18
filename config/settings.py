@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from dotenv import load_dotenv
 
@@ -45,6 +45,15 @@ class FrameworkSettings:
     min_icir: float = 0.02
     cv_splits: int = 4
     min_cv_pass_ratio: float = 0.5
+
+    # Factor generation types for Agent 1 prompt
+    factor_generation_types: list[str] = field(default_factory=lambda: [
+        "Trend & Momentum",
+        "Mean Reversion & Overreaction",
+        "Liquidity & Volume Profile",
+        "Volatility Dynamics",
+        "Market Microstructure",
+    ])
 
     @classmethod
     def from_env(cls) -> "FrameworkSettings":

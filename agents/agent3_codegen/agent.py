@@ -44,7 +44,8 @@ class Agent3Codegen:
             "rank, ts_mean, ts_std, ts_sum, ts_min, ts_max, ts_delta, "
             "ts_delay, ts_corr, ts_cov, ts_quantile, ts_rank, "
             "ts_argmin, ts_argmax, scale, sign, "
-            "abs, log, sqrt"
+            "abs, log, sqrt, "
+            "ts_greater, ts_less, ts_slope, ts_rsquare, ts_resi, ts_log, ts_abs"
         )
         code = textwrap.dedent(f"""\
             def {fn_name}({params}):

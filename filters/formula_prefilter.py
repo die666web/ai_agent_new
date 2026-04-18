@@ -13,6 +13,9 @@ _ALLOWED_FUNCS = {
     "ts_corr", "ts_cov", "ts_quantile", "ts_rank",
     "ts_argmin", "ts_argmax", "scale", "sign",
     "abs", "log", "sqrt",
+    # New functions from Agent 1 prompt
+    "ts_greater", "ts_less", "ts_slope", "ts_rsquare",
+    "ts_resi", "ts_log", "ts_abs",
 }
 _ALL_ALLOWED = _ALLOWED_FIELDS | _ALLOWED_FUNCS
 
@@ -24,8 +27,8 @@ _QLIB_FUNC_MAP: dict[str, str] = {
     "Min":      "ts_min",
     "Max":      "ts_max",
     "Ref":      "ts_delay",     # Ref($close, n) ≈ ts_delay(close, n)
-    "Slope":    "ts_mean",      # no exact equiv – degrade gracefully
-    "Rsquare":  "ts_std",       # no exact equiv – degrade gracefully
+    "Slope":    "ts_slope",     # now maps to proper rolling slope
+    "Rsquare":  "ts_rsquare",   # now maps to proper rolling R²
     "Rank":     "rank",
     "Abs":      "abs",
     "Log":      "log",
@@ -38,9 +41,12 @@ _QLIB_FUNC_MAP: dict[str, str] = {
     "Sign":     "sign",
     "Scale":    "scale",
     "Ts_Rank":  "ts_rank",
+    "Greater":  "ts_greater",   # now convertible
+    "Less":     "ts_less",      # now convertible
+    "Resi":     "ts_resi",      # now convertible
 }
 
-_UNCONVERTIBLE_FUNCS = {"Greater", "Less", "Resi"}
+_UNCONVERTIBLE_FUNCS: set[str] = set()  # All Qlib functions are now convertible
 
 
 class FormulaPreFilter:

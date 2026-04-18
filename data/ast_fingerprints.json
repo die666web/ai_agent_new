@@ -4,13 +4,21 @@
     "ac172b627dbd",
     "ad74c22dc42b",
     "748b83317521",
-    "e659cd31c93e"
+    "e659cd31c93e",
+    "785b637f6c54",
+    "71a0334d2c8f",
+    "ee9e45c1bbb5",
+    "a699a34391f1",
+    "2f597a9388cf"
   ],
   "used_primary_functions": {
     "ts_corr": 1,
     "ts_delta": 1,
     "ts_rank": 1,
-    "ts_argmax": 1,
-    "ts_quantile": 1
+    "ts_argmax": 2,
+    "ts_quantile": 1,
+    "ts_slope": 1,
+    "ts_min": 1,
+    "ts_mean": 2
   }
 }
